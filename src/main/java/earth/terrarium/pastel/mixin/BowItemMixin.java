@@ -7,41 +7,54 @@ import net.minecraft.world.item.BowItem;
 import net.minecraft.world.item.ItemStack;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
-import org.spongepowered.asm.mixin.injection.Inject;
-import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
+import org.spongepowered.asm.mixin.injection.ModifyVariable;
 
 @Mixin(
     BowItem.class
 )
 public class BowItemMixin {
 
-    @Inject(
+    @ModifyVariable(
         method = "shootProjectile", at = @At(
-            value = "HEAD"
-        )
+            "HEAD"
+        ), ordinal = 0, argsOnly = true
     )
-    public void arrowhead$handleRangedWeapon(
+    public float arrowhead$handleBowSpeed(
+        float originalSpeed,
         LivingEntity shooter,
         Projectile projectile,
         int index,
         float speed,
         float divergence,
         float yaw,
-        LivingEntity target,
-        CallbackInfo ci
+        LivingEntity target
     ) {
         ItemStack activeStack = shooter.getUseItem();
-
         if (activeStack.getItem() == PastelItems.BEDROCK_BOW.get()) {
-            projectile
-                .shootFromRotation(
-                    shooter,
-                    shooter.getXRot(),
-                    shooter.getYRot() + yaw,
-                    0.0F,
-                    speed * 1.3F,
-                    divergence * 0.8F
-                );
+            originalSpeed *= 1.3F;
         }
+        return originalSpeed;
+    }
+
+    @ModifyVariable(
+        method = "shootProjectile", at = @At(
+            "HEAD"
+        ), ordinal = 1, argsOnly = true
+    )
+    public float arrowhead$handleBowDivergence(
+        float originalDivergence,
+        LivingEntity shooter,
+        Projectile projectile,
+        int index,
+        float speed,
+        float divergence,
+        float yaw,
+        LivingEntity target
+    ) {
+        ItemStack activeStack = shooter.getUseItem();
+        if (activeStack.getItem() == PastelItems.BEDROCK_BOW.get()) {
+            originalDivergence *= 0.8F;
+        }
+        return originalDivergence;
     }
 }
