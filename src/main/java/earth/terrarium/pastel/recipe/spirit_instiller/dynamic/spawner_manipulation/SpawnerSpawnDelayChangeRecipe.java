@@ -36,8 +36,8 @@ public class SpawnerSpawnDelayChangeRecipe extends SpawnerChangeRecipe {
             return true;
         }
         CompoundTag nbt = spawnerBlockEntityNbt.getUnsafe();
-        return (!nbt.contains("MinSpawnDelay") || nbt.getShort("MinSpawnDelay") > MIN_MIN_DELAY) && (!nbt
-            .contains("MaxSpawnDelay") || nbt.getShort("MaxSpawnDelay") > MIN_MAX_DELAY);
+        return !nbt.contains("MinSpawnDelay") || nbt.getShort("MinSpawnDelay") > MIN_MIN_DELAY || !nbt
+            .contains("MaxSpawnDelay") || nbt.getShort("MaxSpawnDelay") > MIN_MAX_DELAY;
     }
 
     @Override
