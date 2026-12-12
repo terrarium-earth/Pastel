@@ -9618,6 +9618,7 @@ public class PastelBlocks {
         PastelModelHelper.BLOCK.translucent(PastelBlocks.CITRINE_CALCITE_LIGHT);
         PastelModelHelper.BLOCK.translucent(PastelBlocks.ONYX_CALCITE_LIGHT);
         PastelModelHelper.BLOCK.translucent(PastelBlocks.MOONSTONE_CALCITE_LIGHT);
+        PastelModelHelper.BLOCK.cutout(PastelBlocks.WEEPING_GALA_LIGHT);
         PastelModelHelper.BLOCK.cutout(PastelBlocks.AZURITE_CLUSTER);
         PastelModelHelper.BLOCK.cutout(PastelBlocks.LARGE_AZURITE_BUD);
         PastelModelHelper.BLOCK.cutout(PastelBlocks.SMALL_AZURITE_BUD);
