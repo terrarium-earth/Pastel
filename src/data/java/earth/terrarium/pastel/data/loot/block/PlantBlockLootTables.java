@@ -43,6 +43,7 @@ import net.minecraft.world.level.storage.loot.functions.LimitCount;
 import net.minecraft.world.level.storage.loot.functions.SetItemCountFunction;
 import net.minecraft.world.level.storage.loot.predicates.AnyOfCondition;
 import net.minecraft.world.level.storage.loot.predicates.BonusLevelTableCondition;
+import net.minecraft.world.level.storage.loot.predicates.ExplosionCondition;
 import net.minecraft.world.level.storage.loot.predicates.InvertedLootItemCondition;
 import net.minecraft.world.level.storage.loot.predicates.LocationCheck;
 import net.minecraft.world.level.storage.loot.predicates.LootItemBlockStatePropertyCondition;
@@ -803,7 +804,10 @@ public class PlantBlockLootTables extends BlockLootSubProvider {
             PastelBlocks.JADEITE_LOTUS_STEM.get(),
             createSilkTouchOrShearsDispatchTable(
                 PastelBlocks.JADEITE_LOTUS_STEM.get(),
-                LootItem.lootTableItem(Items.STICK)
+                LootItem
+                    .lootTableItem(PastelItems.JADEITE_PETALS)
+                    .when(LootItemRandomChanceCondition.randomChance(0.5f))
+                    .otherwise(LootItem.lootTableItem(Items.STICK))
             )
         );
         add(

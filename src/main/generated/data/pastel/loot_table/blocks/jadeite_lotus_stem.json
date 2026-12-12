@@ -40,8 +40,23 @@
               "name": "pastel:jadeite_lotus_stem"
             },
             {
-              "type": "minecraft:item",
-              "name": "minecraft:stick"
+              "type": "minecraft:group",
+              "children": [
+                {
+                  "type": "minecraft:item",
+                  "conditions": [
+                    {
+                      "chance": 0.5,
+                      "condition": "minecraft:random_chance"
+                    }
+                  ],
+                  "name": "pastel:jadeite_petals"
+                },
+                {
+                  "type": "minecraft:item",
+                  "name": "minecraft:stick"
+                }
+              ]
             }
           ]
         }
