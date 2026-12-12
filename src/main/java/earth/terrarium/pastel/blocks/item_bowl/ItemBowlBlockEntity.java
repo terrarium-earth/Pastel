@@ -39,7 +39,12 @@ public class ItemBowlBlockEntity extends InWorldInteractionBlockEntity implement
 
     public ItemBowlBlockEntity(BlockPos pos, BlockState state) {
         super(PastelBlockEntities.ITEM_BOWL.get(), pos, state, INVENTORY_SIZE);
-        inventory.addListener(i -> setChanged());
+        inventory.addListener(i -> {
+            setChanged();
+            if (!level.isClientSide()) {
+                updateInClientWorld();
+            }
+        });
     }
 
     @Override
