@@ -803,7 +803,7 @@ public class PlantBlockLootTables extends BlockLootSubProvider {
             PastelBlocks.JADEITE_LOTUS_STEM.get(),
             createSilkTouchOrShearsDispatchTable(
                 PastelBlocks.JADEITE_LOTUS_STEM.get(),
-                LootItem.lootTableItem(Items.STICK)
+                LootItem.lootTableItem(PastelItems.JADEITE_PETALS)
             )
         );
         add(
