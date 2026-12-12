@@ -2559,7 +2559,7 @@ public class PastelPedestalRecipes {
             pfx
                 .generateRecipe(
                     petals.getId().getPath() + "_from_petal_block",
-                    new ShapelessPedestalRecipeBuilder(new ItemStack(JADEITE_PETALS.asItem(), 4))
+                    new ShapelessPedestalRecipeBuilder(new ItemStack(petals.asItem(), 4))
                         .group(group)
                         .craftingTime(40)
                         .tier(PedestalTier.BASIC)
