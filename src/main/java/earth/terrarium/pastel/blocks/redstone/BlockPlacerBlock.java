@@ -82,6 +82,9 @@ public class BlockPlacerBlock extends RedstoneInteractionBlock implements Entity
             } else {
                 ItemStack stack = blockEntity.getItem(slot);
                 tryPlace(stack, pointer);
+                // Placing may have shrunk the stack in place; let comparators (and
+                // persistence) observe the new contents, like a vanilla dispenser.
+                blockEntity.notifyInventoryChanged();
             }
         }
     }
