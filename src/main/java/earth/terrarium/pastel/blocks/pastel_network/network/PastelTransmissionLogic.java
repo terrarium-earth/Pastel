@@ -161,10 +161,10 @@ public class PastelTransmissionLogic {
                 totalAvailableStorage += destinationStorage.getSlotLimit(d);
             } else {
                 totalAvailableStorage += Math
-                    .min(
-                        destinationStorage.getSlotLimit(d),
-                        stack.getMaxStackSize()
-                    ) - stack.getCount();
+                    .max(
+                        0,
+                        destinationStorage.getSlotLimit(d) - stack.getCount()
+                    );
             }
         }
 
