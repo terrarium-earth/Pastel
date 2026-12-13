@@ -5565,16 +5565,14 @@ public class PastelBlocks {
 
     // JADE VINES
     public static Properties jadeVine() {
-        return settings(MapColor.GRASS, SoundType.WOOL, 0.1F)
-            .noCollission()
-            .noOcclusion();
+        return settings(MapColor.GRASS, SoundType.WOOL, 0.1F).noCollission();
     }
 
     public static final DeferredBlock<Block> JADE_VINE_ROOTS = register(
         block(
             "jade_vine_roots",
             () -> new JadeVineRootsBlock(
-                jadeVine()
+                settings(MapColor.GRASS, SoundType.WOOL, 0.1F).noOcclusion()
                     .randomTicks()
                     .noLootTable()
                     .lightLevel(

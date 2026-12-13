@@ -20,6 +20,9 @@ public interface JadeVine {
 
     BooleanProperty DEAD = BooleanProperty.create("dead");
 
+    VoxelShape ROOTS_SHAPE = Block.box(5.0D, 0.0D, 5.0D, 11.0D, 16.0D, 11.0D);
+    VoxelShape ROOTS_COLLISION = Block.box(6.0D, 0.0D, 6.0D, 10.0D, 24.0D, 10.0D);
+
     VoxelShape BULB_SHAPE = Block.box(2.0D, 4.0D, 2.0D, 14.0D, 16.0D, 14.0D);
 
     VoxelShape SHAPE = Block.box(2.0D, 0.0D, 2.0D, 14.0D, 16.0D, 14.0D);

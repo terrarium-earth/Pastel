@@ -77,7 +77,12 @@ public class JadeVineRootsBlock extends BaseEntityBlock implements JadeVine, Nat
 
     @Override
     public VoxelShape getShape(BlockState state, BlockGetter world, BlockPos pos, CollisionContext context) {
-        return SHAPE;
+        return ROOTS_SHAPE;
+    }
+
+    @Override
+    public VoxelShape getCollisionShape(BlockState state, BlockGetter world, BlockPos pos, CollisionContext context) {
+        return ROOTS_COLLISION;
     }
 
     @Override
