@@ -44,7 +44,7 @@ public class BottomlessBundleBlockEntity extends BlockEntity implements SidedCap
         innerStorage = ItemStorage
             .load(bundle)
             .copy();
-        if(!innerStorage.getReference().isEmpty())
+        if (!innerStorage.getReference().isEmpty())
             lockedItem = innerStorage.getReference();
     }
 

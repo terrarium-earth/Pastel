@@ -163,7 +163,8 @@ public class PastelTransmissionLogic {
                 // this looks fucked. basically we "weight" each item the same as a bundle does - a 64-stacking item
                 // counts for 1, a 16-stacking item counts fot 4, a 1-stacking item counts for 64 then factor in the
                 // actual number of 64-stacks a single slot can normally hold
-                totalAvailableStorage += (long) destinationStorage.getSlotLimit(d) * stack.getMaxStackSize() / 64 - stack.getCount();
+                totalAvailableStorage += (long) destinationStorage.getSlotLimit(d) * stack
+                    .getMaxStackSize() / 64 - stack.getCount();
             }
         }
 
