@@ -43,6 +43,7 @@ public class AquaRegiaRecipe extends SweetenableTitrationBarrelRecipe {
 
     public static final NonNullList<SizedIngredient> INGREDIENT_STACKS = NonNullList
         .of(
+            SizedIngredient.of(Items.AIR, 1),
             SizedIngredient
                 .of(
                     PastelBlocks.JADEITE_LOTUS_BULB
