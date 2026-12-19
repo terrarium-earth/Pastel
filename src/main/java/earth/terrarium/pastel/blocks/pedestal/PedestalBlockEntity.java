@@ -757,7 +757,11 @@ public class PedestalBlockEntity extends ActionableBlockEntity implements
         if (width == 3) return ing;
 
         var result = NonNullList.withSize(9, Ingredient.EMPTY);
-        for (int i = 0; i < 9; i++) {
+        for (
+            int i = 0;
+            i < 9;
+            i++
+        ) {
             if (i % 3 >= width) continue;
             int recipeSlot = (i / 3) * width + (i % 3);
             if (recipeSlot >= ing.size()) continue;

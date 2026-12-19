@@ -5572,7 +5572,8 @@ public class PastelBlocks {
         block(
             "jade_vine_roots",
             () -> new JadeVineRootsBlock(
-                settings(MapColor.GRASS, SoundType.WOOL, 0.1F).noOcclusion()
+                settings(MapColor.GRASS, SoundType.WOOL, 0.1F)
+                    .noOcclusion()
                     .randomTicks()
                     .noLootTable()
                     .lightLevel(
