@@ -1,5 +1,9 @@
 {
   "values": [
-    "pastel:ender_splice"
+    "pastel:ender_splice",
+    "#minecraft:enchantable/bow",
+    "#minecraft:enchantable/crossbow",
+    "#minecraft:enchantable/fishing",
+    "pastel:bedrock_shears"
   ]
 }
