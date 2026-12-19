@@ -12,6 +12,7 @@ import org.jgrapht.graph.SimpleGraph;
 import java.util.ArrayList;
 import java.util.Optional;
 import java.util.UUID;
+import java.util.stream.Collectors;
 
 public class PastelNetwork<W extends Level> {
 
@@ -139,12 +140,12 @@ public class PastelNetwork<W extends Level> {
                 .mapToInt(vertices::indexOf)
                 .filter(v -> v != currentVertex)
                 .boxed()
-                .toList();
+                .collect(Collectors.toList());
 
             if (edgeIndexes.isEmpty())
                 continue;
 
-            edgeIndexes.add(0, vertices.indexOf(vertex));
+            edgeIndexes.addFirst(vertices.indexOf(vertex));
 
             graphStorage.putIntArray("EdgeIndexes" + i, edgeIndexes);
         }
