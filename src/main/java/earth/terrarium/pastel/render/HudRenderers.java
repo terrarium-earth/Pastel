@@ -71,7 +71,7 @@ public class HudRenderers {
             var y = gui.guiHeight() - Minecraft.getInstance().gui.leftHeight;
 
             DikeShieldData azureDikeComponent = AzureDikeProvider.getAzureDikeComponent(cameraPlayer);
-            int maxCharges = (int) Math.ceil(azureDikeComponent.getMaxProtection());
+            int maxCharges = (int) Math.ceil(azureDikeComponent.getMaxProtection(cameraPlayer));
             if (maxCharges > 0) {
                 int charges = (int) Math.ceil(azureDikeComponent.getCurrentProtection());
 

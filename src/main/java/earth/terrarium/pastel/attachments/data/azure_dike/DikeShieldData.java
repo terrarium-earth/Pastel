@@ -2,6 +2,7 @@ package earth.terrarium.pastel.attachments.data.azure_dike;
 
 import earth.terrarium.pastel.PastelCommon;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.entity.LivingEntity;
 
 public interface DikeShieldData {
 
@@ -9,15 +10,13 @@ public interface DikeShieldData {
 
     float getCurrentProtection();
 
-    float getMaxProtection();
+    float getMaxProtection(LivingEntity provider);
 
-    int getTicksPerPointOfRecharge();
+    int getTicksPerPointOfRecharge(LivingEntity provider);
 
     int getCurrentRechargeDelay();
 
-    int getRechargeDelayTicksAfterGettingHit();
+    int getRechargeDelayTicksAfterGettingHit(LivingEntity provider);
 
-    float absorbDamage(float incomingDamage, boolean effective);
-
-    void set(float maxProtection, int rechargeDelayDefault, int fasterRechargeAfterDamageTicks, boolean resetCharge);
+    float absorbDamage(LivingEntity provider, float incomingDamage, boolean effective);
 }

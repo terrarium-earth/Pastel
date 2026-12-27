@@ -7,6 +7,7 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.ai.attributes.Attribute;
 import net.minecraft.world.entity.ai.attributes.RangedAttribute;
 import net.neoforged.bus.api.IEventBus;
+import net.neoforged.neoforge.event.entity.EntityAttributeModificationEvent;
 import net.neoforged.neoforge.registries.DeferredRegister;
 
 public class PastelEntityAttributes {
@@ -36,32 +37,35 @@ public class PastelEntityAttributes {
                 1024
             )
         );
+    public static final double DEFAULT_AZURE_DIKE_MAX = 0.0;
     public static final Holder<Attribute> AZURE_DIKE_MAX = REGISTER
         .register(
             "azure_dike_max",
             () -> new RangedAttribute(
                     "attribute.name.pastel.azure_dike_max",
-                    0.0,
+                    DEFAULT_AZURE_DIKE_MAX,
                     0,
                     1024
-            )
+            ).setSyncable(true)
         );
+    public static final double DEFAULT_AZURE_DIKE_RECHARGE = 0.025;
     public static final Holder<Attribute> AZURE_DIKE_RECHARGE = REGISTER
         .register(
             "azure_dike_recharge",
             () -> new RangedAttribute(
                     "attribute.name.pastel.azure_dike_recharge",
-                    0.025,
+                    DEFAULT_AZURE_DIKE_RECHARGE,
                     0,
                     1024
             )
         );
+    public static final double DEFAULT_AZURE_DIKE_RECOVERY = 0.005;
     public static final Holder<Attribute> AZURE_DIKE_RECOVERY = REGISTER
         .register(
             "azure_dike_recovery",
             () -> new RangedAttribute(
                     "attribute.name.pastel.azure_dike_recovery",
-                    0.005,
+                    DEFAULT_AZURE_DIKE_RECOVERY,
                     0,
                     1024
             )
@@ -69,6 +73,23 @@ public class PastelEntityAttributes {
 
     public static void register(IEventBus bus) {
         REGISTER.register(bus);
+        bus.addListener(PastelEntityAttributes::modifyAttributes);
     }
 
+    private static void modifyAttributes(EntityAttributeModificationEvent event) {
+        event.getTypes().forEach(entityType -> {
+            if (!event.has(entityType, PastelEntityAttributes.MENTAL_PRESENCE)) {
+                event.add(entityType, PastelEntityAttributes.MENTAL_PRESENCE);
+            }
+            if (!event.has(entityType, PastelEntityAttributes.AZURE_DIKE_MAX)) {
+                event.add(entityType, PastelEntityAttributes.AZURE_DIKE_MAX);
+            }
+            if (!event.has(entityType, PastelEntityAttributes.AZURE_DIKE_RECHARGE)) {
+                event.add(entityType, PastelEntityAttributes.AZURE_DIKE_RECHARGE);
+            }
+            if (!event.has(entityType, PastelEntityAttributes.AZURE_DIKE_RECOVERY)) {
+                event.add(entityType, PastelEntityAttributes.AZURE_DIKE_RECOVERY);
+            }
+        });
+    }
 }

@@ -22,7 +22,7 @@ public class AzureDikeProvider {
 
     public static float absorbDamage(LivingEntity provider, float rawDamage, float incomingDamage, boolean effective) {
         var azureDike = provider.getData(AzureDikeData.ATTACHMENT);
-        var passedDamage = azureDike.absorbDamage(incomingDamage, effective);
+        var passedDamage = azureDike.absorbDamage(provider, incomingDamage, effective);
         if (incomingDamage - passedDamage > 0.0001F) {
             AttachmentUtil
                 .syncToTracking(
@@ -35,7 +35,7 @@ public class AzureDikeProvider {
                     .trigger(
                         player,
                         azureDike.getCurrentProtection(),
-                        azureDike.getTicksPerPointOfRecharge(),
+                        azureDike.getTicksPerPointOfRecharge(provider),
                         -(incomingDamage - passedDamage)
                     );
         } else {
@@ -58,7 +58,7 @@ public class AzureDikeProvider {
     public static float getMaxAzureDikeCharges(LivingEntity provider) {
         return provider
             .getData(AzureDikeData.ATTACHMENT)
-            .getMaxProtection();
+            .getMaxProtection(provider);
     }
 
     public static AzureDikeData getAzureDikeComponent(LivingEntity provider) {

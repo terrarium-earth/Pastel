@@ -40,7 +40,6 @@ public class PastelPlayerEvents {
         NeoForge.EVENT_BUS.addListener(PastelPlayerEvents::playerWakeUp);
         NeoForge.EVENT_BUS.addListener(PastelPlayerEvents::playerSleepEnd);
         NeoForge.EVENT_BUS.addListener(PastelPlayerEvents::playerTick);
-        NeoForge.EVENT_BUS.addListener(PastelPlayerEvents::clonePlayer);
         NeoForge.EVENT_BUS.addListener(PastelPlayerEvents::handleSplitMerge);
         NeoForge.EVENT_BUS.addListener(EventPriority.HIGH, PastelPlayerEvents::forceCritical);
         NeoForge.EVENT_BUS.addListener(EventPriority.LOWEST, PastelPlayerEvents::applyImprovedCritical);
@@ -270,25 +269,5 @@ public class PastelPlayerEvents {
             player.setHealth(player.getMaxHealth());
             WhispyCircletItem.removeNegativeStatusEffects(player);
         }
-    }
-
-    private static void clonePlayer(PlayerEvent.Clone event) {
-        var original = event.getOriginal();
-        AzureDikeData newDike;
-
-        if (event.isWasDeath()) {
-            newDike = AzureDikeData.CLONER
-                .copy(
-                    AzureDikeProvider.getAzureDikeComponent(original),
-                    original,
-                    original.registryAccess()
-                );
-        } else {
-            newDike = AzureDikeProvider.getAzureDikeComponent(original);
-        }
-
-        event
-            .getEntity()
-            .setData(AzureDikeData.ATTACHMENT, newDike);
     }
 }
