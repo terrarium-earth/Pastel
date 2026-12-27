@@ -20,6 +20,7 @@ import java.util.List;
 public class AzureDikeBeltItem extends PastelTrinketItem {
 
     public static final float AZURE_DIKE_MAX = 8F;
+
     public static final float AZURE_DIKE_RECOVERY = 2.5F;
 
     public AzureDikeBeltItem(Properties settings, ResourceLocation unlockIdentifier) {
@@ -27,7 +28,7 @@ public class AzureDikeBeltItem extends PastelTrinketItem {
     }
 
     @OnlyIn(
-            Dist.CLIENT
+        Dist.CLIENT
     )
     public void appendHoverText(ItemStack stack, TooltipContext context, List<Component> tooltip, TooltipFlag type) {
         super.appendHoverText(stack, context, tooltip, type);
@@ -36,21 +37,21 @@ public class AzureDikeBeltItem extends PastelTrinketItem {
 
     @Override
     public Multimap<Holder<Attribute>, AttributeModifier> getAttributeModifiers(
-            SlotContext slotContext,
-            ResourceLocation id,
-            ItemStack stack
+        SlotContext slotContext,
+        ResourceLocation id,
+        ItemStack stack
     ) {
         Multimap<Holder<Attribute>, AttributeModifier> modifiers = super.getAttributeModifiers(slotContext, id, stack);
         modifiers
-                .put(
-                        PastelEntityAttributes.AZURE_DIKE_MAX,
-                        new AttributeModifier(id, AZURE_DIKE_MAX, AttributeModifier.Operation.ADD_VALUE)
-                );
+            .put(
+                PastelEntityAttributes.AZURE_DIKE_MAX,
+                new AttributeModifier(id, AZURE_DIKE_MAX, AttributeModifier.Operation.ADD_VALUE)
+            );
         modifiers
-                .put(
-                        PastelEntityAttributes.AZURE_DIKE_RECOVERY,
-                        new AttributeModifier(id, AZURE_DIKE_RECOVERY - 1, AttributeModifier.Operation.ADD_MULTIPLIED_BASE)
-                );
+            .put(
+                PastelEntityAttributes.AZURE_DIKE_RECOVERY,
+                new AttributeModifier(id, AZURE_DIKE_RECOVERY - 1, AttributeModifier.Operation.ADD_MULTIPLIED_BASE)
+            );
         return modifiers;
     }
 }

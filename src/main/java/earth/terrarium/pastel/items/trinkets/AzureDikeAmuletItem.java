@@ -23,18 +23,18 @@ public class AzureDikeAmuletItem extends InkDrainTrinketItem {
 
     @Override
     public Multimap<Holder<Attribute>, AttributeModifier> getAttributeModifiers(
-            SlotContext slotContext,
-            ResourceLocation id,
-            ItemStack stack
+        SlotContext slotContext,
+        ResourceLocation id,
+        ItemStack stack
     ) {
         Multimap<Holder<Attribute>, AttributeModifier> modifiers = super.getAttributeModifiers(slotContext, id, stack);
         var dike = getDike(stack);
         modifiers
-                .put(
-                        PastelEntityAttributes.AZURE_DIKE_MAX,
-                        // minecraft automatically hides attribute modifiers with value of 0. absolutely horrid
-                        new AttributeModifier(id, dike == 0 ? 0.0001 : dike, AttributeModifier.Operation.ADD_VALUE)
-                );
+            .put(
+                PastelEntityAttributes.AZURE_DIKE_MAX,
+                // minecraft automatically hides attribute modifiers with value of 0. absolutely horrid
+                new AttributeModifier(id, dike == 0 ? 0.0001 : dike, AttributeModifier.Operation.ADD_VALUE)
+            );
         return modifiers;
     }
 

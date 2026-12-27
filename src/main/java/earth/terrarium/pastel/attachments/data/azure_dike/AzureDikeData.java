@@ -45,6 +45,7 @@ public class AzureDikeData implements DikeShieldData {
         .build();
 
     private float currentProt = 0;
+
     private int rechargeDelay = 0;
 
     public AzureDikeData() {
@@ -96,7 +97,7 @@ public class AzureDikeData implements DikeShieldData {
         if (incomingDamage == 0)
             return 0;
         int dikePenetration = effective ? 2 : 1;
-        this.rechargeDelay = effective ? 200 :this.getRechargeDelayTicksAfterGettingHit(provider);
+        this.rechargeDelay = effective ? 200 : this.getRechargeDelayTicksAfterGettingHit(provider);
         if (this.currentProt > 0) {
             float absorbedDamage = Math.min(currentProt / dikePenetration, incomingDamage);
             this.currentProt -= absorbedDamage * dikePenetration;

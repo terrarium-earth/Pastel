@@ -19,6 +19,7 @@ import java.util.List;
 public class AzureDikeRingItem extends PastelTrinketItem {
 
     public static final float AZURE_DIKE_MAX = 6F;
+
     public static final float AZURE_DIKE_RECHARGE = 2F;
 
     public AzureDikeRingItem(Properties settings, ResourceLocation unlockIdentifier) {
@@ -41,21 +42,21 @@ public class AzureDikeRingItem extends PastelTrinketItem {
 
     @Override
     public Multimap<Holder<Attribute>, AttributeModifier> getAttributeModifiers(
-            SlotContext slotContext,
-            ResourceLocation id,
-            ItemStack stack
+        SlotContext slotContext,
+        ResourceLocation id,
+        ItemStack stack
     ) {
         Multimap<Holder<Attribute>, AttributeModifier> modifiers = super.getAttributeModifiers(slotContext, id, stack);
         modifiers
-                .put(
-                        PastelEntityAttributes.AZURE_DIKE_MAX,
-                        new AttributeModifier(id, AZURE_DIKE_MAX, AttributeModifier.Operation.ADD_VALUE)
-                );
+            .put(
+                PastelEntityAttributes.AZURE_DIKE_MAX,
+                new AttributeModifier(id, AZURE_DIKE_MAX, AttributeModifier.Operation.ADD_VALUE)
+            );
         modifiers
-                .put(
-                        PastelEntityAttributes.AZURE_DIKE_RECHARGE,
-                        new AttributeModifier(id, AZURE_DIKE_RECHARGE - 1, AttributeModifier.Operation.ADD_MULTIPLIED_BASE)
-                );
+            .put(
+                PastelEntityAttributes.AZURE_DIKE_RECHARGE,
+                new AttributeModifier(id, AZURE_DIKE_RECHARGE - 1, AttributeModifier.Operation.ADD_MULTIPLIED_BASE)
+            );
         return modifiers;
     }
 }

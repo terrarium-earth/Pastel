@@ -35,16 +35,16 @@ public class PuffCircletItem extends PastelTrinketItem {
 
     @Override
     public Multimap<Holder<Attribute>, AttributeModifier> getAttributeModifiers(
-            SlotContext slotContext,
-            ResourceLocation id,
-            ItemStack stack
+        SlotContext slotContext,
+        ResourceLocation id,
+        ItemStack stack
     ) {
         Multimap<Holder<Attribute>, AttributeModifier> modifiers = super.getAttributeModifiers(slotContext, id, stack);
         modifiers
-                .put(
-                        PastelEntityAttributes.AZURE_DIKE_MAX,
-                        new AttributeModifier(id, AZURE_DIKE_MAX, AttributeModifier.Operation.ADD_VALUE)
-                );
+            .put(
+                PastelEntityAttributes.AZURE_DIKE_MAX,
+                new AttributeModifier(id, AZURE_DIKE_MAX, AttributeModifier.Operation.ADD_VALUE)
+            );
         return modifiers;
     }
 }

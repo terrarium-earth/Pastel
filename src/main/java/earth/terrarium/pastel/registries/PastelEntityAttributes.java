@@ -41,15 +41,17 @@ public class PastelEntityAttributes {
                 1024
             )
         );
+
     public static final double DEFAULT_AZURE_DIKE_MAX = 0.0;
+
     public static final Holder<Attribute> AZURE_DIKE_MAX = REGISTER
         .register(
             "azure_dike_max",
             () -> new RangedAttribute(
-                    "attribute.name.pastel.azure_dike_max",
-                    DEFAULT_AZURE_DIKE_MAX,
-                    0,
-                    1024
+                "attribute.name.pastel.azure_dike_max",
+                DEFAULT_AZURE_DIKE_MAX,
+                0,
+                1024
             ) {
                 @Override
                 public MutableComponent toComponent(AttributeModifier modif, TooltipFlag flag) {
@@ -57,15 +59,17 @@ public class PastelEntityAttributes {
                 }
             }.setSyncable(true)
         );
+
     public static final double DEFAULT_AZURE_DIKE_RECHARGE = 0.025;
+
     public static final Holder<Attribute> AZURE_DIKE_RECHARGE = REGISTER
         .register(
             "azure_dike_recharge",
             () -> new RangedAttribute(
-                    "attribute.name.pastel.azure_dike_recharge",
-                    DEFAULT_AZURE_DIKE_RECHARGE,
-                    0,
-                    1024
+                "attribute.name.pastel.azure_dike_recharge",
+                DEFAULT_AZURE_DIKE_RECHARGE,
+                0,
+                1024
             ) {
                 @Override
                 public MutableComponent toComponent(AttributeModifier modif, TooltipFlag flag) {
@@ -73,15 +77,17 @@ public class PastelEntityAttributes {
                 }
             }
         );
+
     public static final double DEFAULT_AZURE_DIKE_RECOVERY = 0.005;
+
     public static final Holder<Attribute> AZURE_DIKE_RECOVERY = REGISTER
         .register(
             "azure_dike_recovery",
             () -> new RangedAttribute(
-                    "attribute.name.pastel.azure_dike_recovery",
-                    DEFAULT_AZURE_DIKE_RECOVERY,
-                    0,
-                    1024
+                "attribute.name.pastel.azure_dike_recovery",
+                DEFAULT_AZURE_DIKE_RECOVERY,
+                0,
+                1024
             ) {
                 @Override
                 public MutableComponent toComponent(AttributeModifier modif, TooltipFlag flag) {
