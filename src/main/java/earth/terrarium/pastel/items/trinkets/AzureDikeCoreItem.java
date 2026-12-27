@@ -11,6 +11,7 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.TooltipFlag;
 import top.theillusivec4.curios.api.SlotContext;
 
+import java.util.ArrayList;
 import java.util.List;
 
 public class AzureDikeCoreItem extends PastelTrinketItem {
@@ -55,5 +56,10 @@ public class AzureDikeCoreItem extends PastelTrinketItem {
         tooltip.add(Component.translatable("item.pastel.azuresque_dike_core.tooltip"));
         tooltip.add(Component.translatable("item.pastel.azuresque_dike_core.tooltip2"));
         tooltip.add(Component.translatable("item.pastel.azuresque_dike_core.tooltip3"));
+    }
+
+    @Override
+    public List<Component> getAttributesTooltip(List<Component> tooltips, TooltipContext context, ItemStack stack) {
+        return new ArrayList<>();
     }
 }

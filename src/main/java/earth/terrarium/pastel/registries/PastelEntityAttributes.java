@@ -55,6 +55,7 @@ public class PastelEntityAttributes {
             ) {
                 @Override
                 public MutableComponent toComponent(AttributeModifier modif, TooltipFlag flag) {
+                    if (modif.operation() != AttributeModifier.Operation.ADD_VALUE) return DISCARDED_COMPONENT;
                     return Component.translatable("item.pastel.azure_dike_provider.tooltip", (int) modif.amount());
                 }
             }.setSyncable(true)
