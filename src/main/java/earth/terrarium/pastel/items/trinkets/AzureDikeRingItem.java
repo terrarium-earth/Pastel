@@ -1,7 +1,6 @@
 package earth.terrarium.pastel.items.trinkets;
 
 import com.google.common.collect.Multimap;
-import earth.terrarium.pastel.PastelCommon;
 import earth.terrarium.pastel.registries.PastelEntityAttributes;
 import net.minecraft.core.Holder;
 import net.minecraft.network.chat.Component;

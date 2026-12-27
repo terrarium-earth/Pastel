@@ -5,8 +5,6 @@ import earth.terrarium.pastel.api.item.SplittableItem;
 import earth.terrarium.pastel.attachments.HardcoreDeathTracker;
 import earth.terrarium.pastel.attachments.data.InertiaData;
 import earth.terrarium.pastel.attachments.data.MiscPlayerData;
-import earth.terrarium.pastel.attachments.data.azure_dike.AzureDikeData;
-import earth.terrarium.pastel.attachments.data.azure_dike.AzureDikeProvider;
 import earth.terrarium.pastel.capabilities.PastelCapabilities;
 import earth.terrarium.pastel.helpers.enchantments.Ench;
 import earth.terrarium.pastel.helpers.enchantments.ImprovedCriticalHelper;
