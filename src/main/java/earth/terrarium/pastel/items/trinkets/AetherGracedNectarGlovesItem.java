@@ -1,7 +1,6 @@
 package earth.terrarium.pastel.items.trinkets;
 
 import com.google.common.collect.Multimap;
-import earth.terrarium.pastel.PastelCommon;
 import earth.terrarium.pastel.api.render.SlotBackgroundEffect;
 import earth.terrarium.pastel.attachments.data.azure_dike.AzureDikeProvider;
 import earth.terrarium.pastel.registries.PastelEntityAttributes;
@@ -28,8 +27,6 @@ public class AetherGracedNectarGlovesItem extends PastelTrinketItem implements S
 
     public static final int HARMFUL_EFFECT_COST = 5;
 
-    public static ResourceLocation MENTAL_PRESENCE_ATTRIBUTE_ID = PastelCommon.locate("nectar_gloves_sleep");
-    public static ResourceLocation AZURE_DIKE_MAX_ATTRIBUTE_ID = PastelCommon.locate("nectar_gloves_azure_dike_max");
     public static final float AZURE_DIKE_MAX = 10F;
 
     public AetherGracedNectarGlovesItem(Properties settings, ResourceLocation unlockIdentifier) {
@@ -53,12 +50,12 @@ public class AetherGracedNectarGlovesItem extends PastelTrinketItem implements S
         modifiers
             .put(
                 PastelEntityAttributes.MENTAL_PRESENCE,
-                new AttributeModifier(MENTAL_PRESENCE_ATTRIBUTE_ID, -1F, AttributeModifier.Operation.ADD_VALUE)
+                new AttributeModifier(id, -1F, AttributeModifier.Operation.ADD_VALUE)
             );
         modifiers
             .put(
                 PastelEntityAttributes.AZURE_DIKE_MAX,
-                new AttributeModifier(AZURE_DIKE_MAX_ATTRIBUTE_ID, AZURE_DIKE_MAX, AttributeModifier.Operation.ADD_VALUE)
+                new AttributeModifier(id, AZURE_DIKE_MAX, AttributeModifier.Operation.ADD_VALUE)
             );
         return modifiers;
     }

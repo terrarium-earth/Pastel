@@ -20,7 +20,6 @@ public class PuffCircletItem extends PastelTrinketItem {
 
     public static final float FALL_DAMAGE_NEGATING_COST = 2;
 
-    public static ResourceLocation AZURE_DIKE_MAX_ATTRIBUTE_ID = PastelCommon.locate("circlet_azure_dike_max");
     public static final float AZURE_DIKE_MAX = 4F;
 
     public PuffCircletItem(Properties settings, ResourceLocation unlockIdentifier) {
@@ -44,7 +43,7 @@ public class PuffCircletItem extends PastelTrinketItem {
         modifiers
                 .put(
                         PastelEntityAttributes.AZURE_DIKE_MAX,
-                        new AttributeModifier(AZURE_DIKE_MAX_ATTRIBUTE_ID, AZURE_DIKE_MAX, AttributeModifier.Operation.ADD_VALUE)
+                        new AttributeModifier(id, AZURE_DIKE_MAX, AttributeModifier.Operation.ADD_VALUE)
                 );
         return modifiers;
     }

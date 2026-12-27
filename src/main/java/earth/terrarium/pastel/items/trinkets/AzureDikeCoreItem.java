@@ -16,9 +16,6 @@ import java.util.List;
 
 public class AzureDikeCoreItem extends PastelTrinketItem {
 
-    public static ResourceLocation AZURE_DIKE_MAX_ATTRIBUTE_ID = PastelCommon.locate("core_azure_dike_max");
-    public static ResourceLocation AZURE_DIKE_RECHARGE_ATTRIBUTE_ID = PastelCommon.locate("core_azure_dike_recharge");
-    public static ResourceLocation AZURE_DIKE_RECOVERY_ATTRIBUTE_ID = PastelCommon.locate("core_azure_dike_recovery");
     public static final float AZURE_DIKE_MAX_MULT = 2F;
     public static final float AZURE_DIKE_RECHARGE = 1.5F;
     public static final float AZURE_DIKE_RECOVERY = 1.5F;
@@ -37,17 +34,17 @@ public class AzureDikeCoreItem extends PastelTrinketItem {
         modifiers
                 .put(
                         PastelEntityAttributes.AZURE_DIKE_MAX,
-                        new AttributeModifier(AZURE_DIKE_MAX_ATTRIBUTE_ID, AZURE_DIKE_MAX_MULT - 1, AttributeModifier.Operation.ADD_MULTIPLIED_BASE)
+                        new AttributeModifier(id, AZURE_DIKE_MAX_MULT - 1, AttributeModifier.Operation.ADD_MULTIPLIED_BASE)
                 );
         modifiers
                 .put(
                         PastelEntityAttributes.AZURE_DIKE_RECHARGE,
-                        new AttributeModifier(AZURE_DIKE_RECHARGE_ATTRIBUTE_ID, AZURE_DIKE_RECHARGE - 1, AttributeModifier.Operation.ADD_MULTIPLIED_BASE)
+                        new AttributeModifier(id, AZURE_DIKE_RECHARGE - 1, AttributeModifier.Operation.ADD_MULTIPLIED_BASE)
                 );
         modifiers
                 .put(
                         PastelEntityAttributes.AZURE_DIKE_RECOVERY,
-                        new AttributeModifier(AZURE_DIKE_RECOVERY_ATTRIBUTE_ID, AZURE_DIKE_RECOVERY - 1, AttributeModifier.Operation.ADD_MULTIPLIED_BASE)
+                        new AttributeModifier(id, AZURE_DIKE_RECOVERY - 1, AttributeModifier.Operation.ADD_MULTIPLIED_BASE)
                 );
         return modifiers;
     }

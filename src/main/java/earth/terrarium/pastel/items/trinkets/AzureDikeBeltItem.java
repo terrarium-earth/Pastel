@@ -15,8 +15,6 @@ import java.util.List;
 
 public class AzureDikeBeltItem extends PastelTrinketItem {
 
-    public static ResourceLocation AZURE_DIKE_MAX_ATTRIBUTE_ID = PastelCommon.locate("belt_azure_dike_max");
-    public static ResourceLocation AZURE_DIKE_RECOVERY_ATTRIBUTE_ID = PastelCommon.locate("belt_azure_dike_recovery");
     public static final float AZURE_DIKE_MAX = 8F;
     public static final float AZURE_DIKE_RECOVERY = 2.5F;
 
@@ -34,12 +32,12 @@ public class AzureDikeBeltItem extends PastelTrinketItem {
         modifiers
                 .put(
                         PastelEntityAttributes.AZURE_DIKE_MAX,
-                        new AttributeModifier(AZURE_DIKE_MAX_ATTRIBUTE_ID, AZURE_DIKE_MAX, AttributeModifier.Operation.ADD_VALUE)
+                        new AttributeModifier(id, AZURE_DIKE_MAX, AttributeModifier.Operation.ADD_VALUE)
                 );
         modifiers
                 .put(
                         PastelEntityAttributes.AZURE_DIKE_RECOVERY,
-                        new AttributeModifier(AZURE_DIKE_RECOVERY_ATTRIBUTE_ID, AZURE_DIKE_RECOVERY - 1, AttributeModifier.Operation.ADD_MULTIPLIED_BASE)
+                        new AttributeModifier(id, AZURE_DIKE_RECOVERY - 1, AttributeModifier.Operation.ADD_MULTIPLIED_BASE)
                 );
         return modifiers;
     }

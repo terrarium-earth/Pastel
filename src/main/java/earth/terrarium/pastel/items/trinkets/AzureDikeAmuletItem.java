@@ -17,8 +17,6 @@ import java.util.List;
 
 public class AzureDikeAmuletItem extends InkDrainTrinketItem {
 
-    public static ResourceLocation AZURE_DIKE_MAX_ATTRIBUTE_ID = PastelCommon.locate("amulet_azure_dike_max");
-
     public AzureDikeAmuletItem(Properties settings, ResourceLocation unlockIdentifier) {
         super(settings, unlockIdentifier, InkColors.BLUE);
     }
@@ -33,7 +31,7 @@ public class AzureDikeAmuletItem extends InkDrainTrinketItem {
         modifiers
                 .put(
                         PastelEntityAttributes.AZURE_DIKE_MAX,
-                        new AttributeModifier(AZURE_DIKE_MAX_ATTRIBUTE_ID, getDike(stack), AttributeModifier.Operation.ADD_VALUE)
+                        new AttributeModifier(id, getDike(stack), AttributeModifier.Operation.ADD_VALUE)
                 );
         return modifiers;
     }

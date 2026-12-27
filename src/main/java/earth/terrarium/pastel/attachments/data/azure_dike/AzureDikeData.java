@@ -111,6 +111,10 @@ public class AzureDikeData implements DikeShieldData {
         float maxProt = this.getMaxProtection(provider);
         if (this.rechargeDelay > 0) {
             this.rechargeDelay--;
+        } else if (this.currentProt > maxProt) {
+            // when removing equipment
+            this.currentProt = maxProt;
+            sync(provider);
         } else if (this.currentProt < maxProt) {
             // dark stakes slow dike regen nearby
             int rechargeTicks = this.getTicksPerPointOfRecharge(provider);

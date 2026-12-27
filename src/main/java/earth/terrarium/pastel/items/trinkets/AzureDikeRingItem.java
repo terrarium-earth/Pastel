@@ -18,8 +18,6 @@ import java.util.List;
 
 public class AzureDikeRingItem extends PastelTrinketItem {
 
-    public static ResourceLocation AZURE_DIKE_MAX_ATTRIBUTE_ID = PastelCommon.locate("ring_azure_dike_max");
-    public static ResourceLocation AZURE_DIKE_RECHARGE_ATTRIBUTE_ID = PastelCommon.locate("ring_azure_dike_recharge");
     public static final float AZURE_DIKE_MAX = 6F;
     public static final float AZURE_DIKE_RECHARGE = 2F;
 
@@ -51,12 +49,12 @@ public class AzureDikeRingItem extends PastelTrinketItem {
         modifiers
                 .put(
                         PastelEntityAttributes.AZURE_DIKE_MAX,
-                        new AttributeModifier(AZURE_DIKE_MAX_ATTRIBUTE_ID, AZURE_DIKE_MAX, AttributeModifier.Operation.ADD_VALUE)
+                        new AttributeModifier(id, AZURE_DIKE_MAX, AttributeModifier.Operation.ADD_VALUE)
                 );
         modifiers
                 .put(
                         PastelEntityAttributes.AZURE_DIKE_RECHARGE,
-                        new AttributeModifier(AZURE_DIKE_RECHARGE_ATTRIBUTE_ID, AZURE_DIKE_RECHARGE - 1, AttributeModifier.Operation.ADD_MULTIPLIED_BASE)
+                        new AttributeModifier(id, AZURE_DIKE_RECHARGE - 1, AttributeModifier.Operation.ADD_MULTIPLIED_BASE)
                 );
         return modifiers;
     }
