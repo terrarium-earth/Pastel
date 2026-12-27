@@ -36,6 +36,36 @@ public class PastelEntityAttributes {
                 1024
             )
         );
+    public static final Holder<Attribute> AZURE_DIKE_MAX = REGISTER
+        .register(
+            "azure_dike_max",
+            () -> new RangedAttribute(
+                    "attribute.name.pastel.azure_dike_max",
+                    0.0,
+                    0,
+                    1024
+            )
+        );
+    public static final Holder<Attribute> AZURE_DIKE_RECHARGE = REGISTER
+        .register(
+            "azure_dike_recharge",
+            () -> new RangedAttribute(
+                    "attribute.name.pastel.azure_dike_recharge",
+                    0.025,
+                    0,
+                    1024
+            )
+        );
+    public static final Holder<Attribute> AZURE_DIKE_RECOVERY = REGISTER
+        .register(
+            "azure_dike_recovery",
+            () -> new RangedAttribute(
+                    "attribute.name.pastel.azure_dike_recovery",
+                    0.005,
+                    0,
+                    1024
+            )
+        );
 
     public static void register(IEventBus bus) {
         REGISTER.register(bus);
