@@ -4032,6 +4032,7 @@
   "curios.modifiers.double_magnitude": " [+%.2f]",
   "curios.modifiers.feet": "When worn as footwear:",
   "curios.modifiers.not_crouching": "When not crouching:",
+  "curios.modifiers.pin": "When worn as pin:",
   "curios.modifiers.seven_league_boots_step_height": "+%.2f Step Height",
   "death.attack.pastel_bristle_sprouts": "%1$s was pricked to death",
   "death.attack.pastel_dark_stake": "%1$s was unable to ward off death.",

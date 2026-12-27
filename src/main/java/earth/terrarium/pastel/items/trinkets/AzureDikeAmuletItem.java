@@ -28,28 +28,23 @@ public class AzureDikeAmuletItem extends InkDrainTrinketItem {
             ItemStack stack
     ) {
         Multimap<Holder<Attribute>, AttributeModifier> modifiers = super.getAttributeModifiers(slotContext, id, stack);
+        var dike = getDike(stack);
         modifiers
                 .put(
                         PastelEntityAttributes.AZURE_DIKE_MAX,
-                        new AttributeModifier(id, getDike(stack), AttributeModifier.Operation.ADD_VALUE)
+                        // minecraft automatically hides attribute modifiers with value of 0. absolutely horrid
+                        new AttributeModifier(id, dike == 0 ? 0.0001 : dike, AttributeModifier.Operation.ADD_VALUE)
                 );
         return modifiers;
     }
 
-    @Override
-    public List<Component> getAttributesTooltip(List<Component> tooltips, TooltipContext context, ItemStack stack) {
-        var result =  super.getAttributesTooltip(tooltips, context, stack);
-        result.add(Component.translatable("item.pastel.azure_dike_provider.tooltip", getDike(stack)));
-        return result;
-    }
-
-    public float getDike(ItemStack stack) {
+    public int getDike(ItemStack stack) {
         FixedSingleInkStorage inkStorage = getEnergyStorage(stack);
         long storedInk = inkStorage.getEnergy(inkStorage.getStoredColor());
         if (storedInk < 100) {
-            return 0;
+            return 0; // absolutely horrid
         } else {
-            return 2 + 2 * (float) (Math.log(storedInk / 100.0f) / Math.log(8));
+            return 2 + 2 * (int) (Math.log(storedInk / 100.0f) / Math.log(8));
         }
     }
 }

@@ -58,11 +58,4 @@ public class AzureDikeRingItem extends PastelTrinketItem {
                 );
         return modifiers;
     }
-
-    @Override
-    public List<Component> getAttributesTooltip(List<Component> tooltips, TooltipContext context, ItemStack stack) {
-        var result =  super.getAttributesTooltip(tooltips, context, stack);
-        result.add(Component.translatable("item.pastel.azure_dike_provider.tooltip", AZURE_DIKE_MAX));
-        return result;
-    }
 }
