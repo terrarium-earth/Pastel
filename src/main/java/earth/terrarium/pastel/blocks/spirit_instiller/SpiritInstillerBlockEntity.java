@@ -8,6 +8,7 @@ import earth.terrarium.pastel.blocks.decoration.GemstoneChimeBlock;
 import earth.terrarium.pastel.blocks.item_bowl.ItemBowlBlockEntity;
 import earth.terrarium.pastel.blocks.upgrade.Upgradeable;
 import earth.terrarium.pastel.capabilities.SidedCapabilityProvider;
+import earth.terrarium.pastel.capabilities.item.FriendlyStackHandler;
 import earth.terrarium.pastel.capabilities.item.StackHandlerView;
 import earth.terrarium.pastel.helpers.Support;
 import earth.terrarium.pastel.networking.s2c_payloads.PlayBlockBoundSoundInstancePayload;
@@ -65,7 +66,7 @@ public class SpiritInstillerBlockEntity extends InWorldInteractionBlockEntity
             (time + tickDelta + 15) / 23
         ) + 6F) * 2F;
 
-    protected static final int INVENTORY_SIZE = 3; // 0: instiller stack; 1-2: item bowl stacks
+    protected static final int INVENTORY_SIZE = 1;
 
     public static final List<Vec3i> itemBowlOffsetsHorizontal = new ArrayList<>() {
         {
@@ -85,6 +86,8 @@ public class SpiritInstillerBlockEntity extends InWorldInteractionBlockEntity
         .locate(
             "spirit_instiller/secret/germinated_jade_vine_crossbreeding"
         ); // TODO: Move to advancements class
+
+    protected FriendlyStackHandler inputs;// 0: instiller stack; 1-2: item bowl stacks
 
     private boolean inventoryChanged;
 
@@ -112,6 +115,7 @@ public class SpiritInstillerBlockEntity extends InWorldInteractionBlockEntity
 
     public SpiritInstillerBlockEntity(BlockPos pos, BlockState state) {
         super(PastelBlockEntities.SPIRIT_INSTILLER.get(), pos, state, INVENTORY_SIZE);
+        this.inputs = new FriendlyStackHandler(3);
         inventory.addListener(i -> inventoryChanged());
     }
 
@@ -161,7 +165,7 @@ public class SpiritInstillerBlockEntity extends InWorldInteractionBlockEntity
 
         if (blockEntity.inventoryChanged) {
             var previousRecipe = blockEntity.currentRecipe;
-            calculateCurrentRecipe(world, blockEntity);
+            blockEntity.calculateCurrentRecipe(world);
 
             if (blockEntity.currentRecipe != previousRecipe) {
                 blockEntity.craftingTime = 0;
@@ -241,71 +245,70 @@ public class SpiritInstillerBlockEntity extends InWorldInteractionBlockEntity
         }
     }
 
-    private static void calculateCurrentRecipe(
-        @NotNull Level world,
-        @NotNull SpiritInstillerBlockEntity spiritInstillerBlockEntity
+    private void calculateCurrentRecipe(
+        @NotNull Level world
     ) {
-        ItemStack instillerStack = spiritInstillerBlockEntity.getItem(SpiritInstillerRecipe.CENTER);
+        ItemStack instillerStack = this.getItem(SpiritInstillerRecipe.CENTER);
         if (!instillerStack.isEmpty()) {
-            spiritInstillerBlockEntity.setItem(SpiritInstillerRecipe.CENTER, instillerStack);
+            inputs.setStackInSlot(SpiritInstillerRecipe.CENTER, instillerStack);
 
             // left item bowl
             if (world
                 .getBlockEntity(
-                    getItemBowlPos(spiritInstillerBlockEntity, false)
+                    getItemBowlPos(this, false)
                 ) instanceof ItemBowlBlockEntity itemBowlBlockEntity) {
-                spiritInstillerBlockEntity.setItem(SpiritInstillerRecipe.FIRST, itemBowlBlockEntity.getItem(0));
+                inputs.setStackInSlot(SpiritInstillerRecipe.FIRST, itemBowlBlockEntity.getItem(0));
             } else {
-                spiritInstillerBlockEntity.setItem(SpiritInstillerRecipe.FIRST, ItemStack.EMPTY);
+                inputs.setStackInSlot(SpiritInstillerRecipe.FIRST, ItemStack.EMPTY);
             }
             // right item bowl
             if (world
                 .getBlockEntity(
-                    getItemBowlPos(spiritInstillerBlockEntity, true)
+                    getItemBowlPos(this, true)
                 ) instanceof ItemBowlBlockEntity itemBowlBlockEntity) {
-                spiritInstillerBlockEntity.setItem(SpiritInstillerRecipe.SECOND, itemBowlBlockEntity.getItem(0));
+                inputs.setStackInSlot(SpiritInstillerRecipe.SECOND, itemBowlBlockEntity.getItem(0));
             } else {
-                spiritInstillerBlockEntity.setItem(SpiritInstillerRecipe.SECOND, ItemStack.EMPTY);
+                inputs.setStackInSlot(SpiritInstillerRecipe.SECOND, ItemStack.EMPTY);
             }
 
             // test the cached recipe => faster
-            if (spiritInstillerBlockEntity.currentRecipe != null && !spiritInstillerBlockEntity.isEmpty()) {
-                if (spiritInstillerBlockEntity.currentRecipe
+            if (this.currentRecipe != null && !this.isEmpty()) {
+                if (this.currentRecipe
                     .value()
-                    .matches(spiritInstillerBlockEntity.getRecipeInput(), world)) {
+                    .matches(this.getRecipeInput(), world)) {
                     return;
                 }
             }
 
             // cached recipe did not match => calculate new
-            spiritInstillerBlockEntity.craftingTime = 0;
-            spiritInstillerBlockEntity.currentRecipe = null;
+            this.craftingTime = 0;
+            this.currentRecipe = null;
 
             RecipeHolder<SpiritInstillerRecipe> spiritInstillerRecipe = world
                 .getRecipeManager()
                 .getRecipeFor(
                     PastelRecipeTypes.SPIRIT_INSTILLING,
-                    spiritInstillerBlockEntity.getRecipeInput(),
+                    this.getRecipeInput(),
                     world
                 )
                 .orElse(null);
             if (spiritInstillerRecipe != null) {
-                spiritInstillerBlockEntity.currentRecipe = spiritInstillerRecipe;
-                spiritInstillerBlockEntity.craftingTimeTotal = (int) Math
+                this.currentRecipe = spiritInstillerRecipe;
+                this.craftingTimeTotal = (int) Math
                     .ceil(
                         spiritInstillerRecipe
                             .value()
-                            .getCraftingTime() / spiritInstillerBlockEntity.upgrades
+                            .getCraftingTime() / this.upgrades
                                 .getEffectiveValue(
                                     Upgradeable.UpgradeType.SPEED
                                 )
                     );
             }
         } else { // can't craft with no center item now can you genius
-            spiritInstillerBlockEntity.craftingTime = 0;
-            spiritInstillerBlockEntity.currentRecipe = null;
+            this.craftingTime = 0;
+            this.currentRecipe = null;
         }
-        spiritInstillerBlockEntity.updateInClientWorld();
+        this.updateInClientWorld();
     }
 
     public static BlockPos getItemBowlPos(
@@ -579,6 +582,7 @@ public class SpiritInstillerBlockEntity extends InWorldInteractionBlockEntity
     @Override
     public void loadAdditional(CompoundTag nbt, HolderLookup.Provider registryLookup) {
         super.loadAdditional(nbt, registryLookup);
+        this.inputs = new FriendlyStackHandler(10);
         this.craftingTime = nbt.getShort("CraftingTime");
         this.craftingTimeTotal = nbt.getShort("CraftingTimeTotal");
         this.inventoryChanged = true;
@@ -702,7 +706,7 @@ public class SpiritInstillerBlockEntity extends InWorldInteractionBlockEntity
     }
 
     public InstanceRecipeInput<SpiritInstillerBlockEntity> getRecipeInput() {
-        return new InstanceRecipeInput<>(inventory.getInternalList(), this);
+        return new InstanceRecipeInput<>(inputs.getInternalList(), this);
     }
 
     // UPGRADEABLE

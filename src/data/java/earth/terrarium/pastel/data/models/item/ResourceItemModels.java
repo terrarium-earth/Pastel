@@ -1,6 +1,7 @@
 package earth.terrarium.pastel.data.models.item;
 
 import earth.terrarium.pastel.data.PastelModelHelper;
+import earth.terrarium.pastel.data.models.block.resource.GemstoneBlockModels;
 import earth.terrarium.pastel.registries.PastelItems;
 import net.minecraft.data.models.ItemModelGenerators;
 
@@ -105,5 +106,7 @@ public class ResourceItemModels {
         PastelModelHelper.ITEM.simple(generators, PastelItems.PURE_PRISMARINE);
         PastelModelHelper.ITEM.simple(generators, PastelItems.PURE_NETHERITE_SCRAP);
         PastelModelHelper.ITEM.simple(generators, PastelItems.PURE_ECHO);
+
+        GemstoneBlockModels.generateItemModels(generators);
     }
 }

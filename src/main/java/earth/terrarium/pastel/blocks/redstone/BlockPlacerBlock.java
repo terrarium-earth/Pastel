@@ -199,6 +199,10 @@ public class BlockPlacerBlock extends RedstoneInteractionBlock implements Entity
             return false;
         }
 
+        @Override
+        public Direction getNearestLookingDirection() {
+            return Direction.fromYRot(getRotation());
+        }
     }
 
 }

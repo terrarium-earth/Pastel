@@ -77,12 +77,10 @@ public class RedstoneInteractionBlock extends Block {
             .getOpposite();
         Direction direction2 = switch (direction) {
             case DOWN -> ctx
-                .getPlayer()
-                .getDirection()
+                .getHorizontalDirection()
                 .getOpposite();
             case UP -> ctx
-                .getPlayer()
-                .getDirection();
+                .getHorizontalDirection();
             case NORTH, SOUTH, WEST, EAST -> Direction.UP;
         };
 

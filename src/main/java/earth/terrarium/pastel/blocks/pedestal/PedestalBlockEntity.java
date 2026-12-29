@@ -21,6 +21,7 @@ import earth.terrarium.pastel.progression.PastelCriteria;
 import earth.terrarium.pastel.recipe.pedestal.PastelGemstoneColor;
 import earth.terrarium.pastel.recipe.pedestal.PedestalRecipe;
 import earth.terrarium.pastel.recipe.pedestal.PedestalTier;
+import earth.terrarium.pastel.recipe.pedestal.ShapedPedestalRecipe;
 import earth.terrarium.pastel.registries.PastelBlockEntities;
 import earth.terrarium.pastel.registries.PastelItemTags;
 import earth.terrarium.pastel.registries.PastelItems;
@@ -29,6 +30,7 @@ import earth.terrarium.pastel.registries.PastelSounds;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.HolderLookup;
+import net.minecraft.core.NonNullList;
 import net.minecraft.core.particles.ParticleOptions;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.Tag;
@@ -53,6 +55,7 @@ import net.minecraft.world.item.crafting.Ingredient;
 import net.minecraft.world.item.crafting.Recipe;
 import net.minecraft.world.item.crafting.RecipeHolder;
 import net.minecraft.world.item.crafting.RecipeType;
+import net.minecraft.world.item.crafting.ShapedRecipe;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
@@ -737,11 +740,35 @@ public class PedestalBlockEntity extends ActionableBlockEntity implements
 
     protected List<Ingredient> getTabletIngredients() {
         var autoRecipe = tabletRecipe();
-
-        if (autoRecipe.isEmpty() || !(autoRecipe.get().value() instanceof CraftingRecipe cr))
+        if (autoRecipe.isEmpty())
+            return Collections.emptyList();
+        var recipe = autoRecipe.get().value();
+        if (!(recipe instanceof CraftingRecipe || recipe instanceof PedestalRecipe))
             return Collections.emptyList();
 
-        return cr.getIngredients();
+        // convert to 3x3 by padding with empty ingredients
+        var ing = recipe.getIngredients();
+        int width = 3;
+        if (recipe instanceof ShapedRecipe shapedIng) {
+            width = shapedIng.getWidth();
+        } else if (recipe instanceof ShapedPedestalRecipe shapedIng) {
+            width = shapedIng.getWidth();
+        }
+        if (width == 3) return ing;
+
+        var result = NonNullList.withSize(9, Ingredient.EMPTY);
+        for (
+            int i = 0;
+            i < 9;
+            i++
+        ) {
+            if (i % 3 >= width) continue;
+            int recipeSlot = (i / 3) * width + (i % 3);
+            if (recipeSlot >= ing.size()) continue;
+            result.set(i, ing.get(recipeSlot));
+        }
+
+        return result;
     }
 
     private Optional<RecipeHolder<?>> tabletRecipe() {

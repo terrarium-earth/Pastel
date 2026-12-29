@@ -39,6 +39,7 @@ public class JadeWineRecipe extends SweetenableTitrationBarrelRecipe {
 
     public static final NonNullList<SizedIngredient> INGREDIENT_STACKS = NonNullList
         .of(
+            SizedIngredient.of(Items.AIR, 1),
             SizedIngredient.of(PastelItems.GERMINATED_JADE_VINE_BULB.get(), 1),
             SizedIngredient.of(PastelItems.JADE_PETALS.get(), 3)
 

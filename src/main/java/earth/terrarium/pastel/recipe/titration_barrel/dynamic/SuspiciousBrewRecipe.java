@@ -51,6 +51,7 @@ public class SuspiciousBrewRecipe extends TitrationBarrelRecipe {
 
     public static final NonNullList<SizedIngredient> INGREDIENT_STACKS = NonNullList
         .of(
+            SizedIngredient.of(Items.AIR, 1),
             SizedIngredient.of(ItemTags.SMALL_FLOWERS, 1),
             SizedIngredient.of(ItemTags.SMALL_FLOWERS, 1),
             SizedIngredient.of(ItemTags.SMALL_FLOWERS, 1),

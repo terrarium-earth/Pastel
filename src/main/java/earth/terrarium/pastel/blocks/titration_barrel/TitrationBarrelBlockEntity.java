@@ -271,9 +271,29 @@ public class TitrationBarrelBlockEntity extends BlockEntity implements FluidTank
     }
 
     public Optional<RecipeHolder<ITitrationBarrelRecipe>> getRecipeForInventory(Level world) {
-        return world
+        var recipes = world
             .getRecipeManager()
-            .getRecipeFor(PastelRecipeTypes.TITRATION_BARREL, getRecipeInput(), world);
+            .getRecipesFor(PastelRecipeTypes.TITRATION_BARREL, getRecipeInput(), world);
+        if (recipes.isEmpty()) return Optional.empty();
+        if (recipes.size() == 1) return Optional.of(recipes.getFirst());
+
+        recipes.sort((r1, r2) ->
+        // in future, maybe recipes could specify a priority value that would be compared here
+        // for now though, this chooses the recipe that uses more ingredients
+        countIngredients(r2.value()) - countIngredients(r1.value())
+        );
+
+        return Optional.of(recipes.getFirst());
+    }
+
+    private int countIngredients(ITitrationBarrelRecipe recipe) {
+        var result = 0;
+        for (
+            var ingredient : recipe.getSizedIngredients()
+        ) {
+            result += ingredient.count();
+        }
+        return result;
     }
 
     public FluidRecipeInput<FluidTank> getRecipeInput() {
