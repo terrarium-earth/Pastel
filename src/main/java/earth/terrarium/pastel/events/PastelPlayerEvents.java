@@ -5,8 +5,6 @@ import earth.terrarium.pastel.api.item.SplittableItem;
 import earth.terrarium.pastel.attachments.HardcoreDeathTracker;
 import earth.terrarium.pastel.attachments.data.InertiaData;
 import earth.terrarium.pastel.attachments.data.MiscPlayerData;
-import earth.terrarium.pastel.attachments.data.azure_dike.AzureDikeData;
-import earth.terrarium.pastel.attachments.data.azure_dike.AzureDikeProvider;
 import earth.terrarium.pastel.capabilities.PastelCapabilities;
 import earth.terrarium.pastel.helpers.enchantments.Ench;
 import earth.terrarium.pastel.helpers.enchantments.ImprovedCriticalHelper;
@@ -40,7 +38,6 @@ public class PastelPlayerEvents {
         NeoForge.EVENT_BUS.addListener(PastelPlayerEvents::playerWakeUp);
         NeoForge.EVENT_BUS.addListener(PastelPlayerEvents::playerSleepEnd);
         NeoForge.EVENT_BUS.addListener(PastelPlayerEvents::playerTick);
-        NeoForge.EVENT_BUS.addListener(PastelPlayerEvents::clonePlayer);
         NeoForge.EVENT_BUS.addListener(PastelPlayerEvents::handleSplitMerge);
         NeoForge.EVENT_BUS.addListener(EventPriority.HIGH, PastelPlayerEvents::forceCritical);
         NeoForge.EVENT_BUS.addListener(EventPriority.LOWEST, PastelPlayerEvents::applyImprovedCritical);
@@ -270,25 +267,5 @@ public class PastelPlayerEvents {
             player.setHealth(player.getMaxHealth());
             WhispyCircletItem.removeNegativeStatusEffects(player);
         }
-    }
-
-    private static void clonePlayer(PlayerEvent.Clone event) {
-        var original = event.getOriginal();
-        AzureDikeData newDike;
-
-        if (event.isWasDeath()) {
-            newDike = AzureDikeData.CLONER
-                .copy(
-                    AzureDikeProvider.getAzureDikeComponent(original),
-                    original,
-                    original.registryAccess()
-                );
-        } else {
-            newDike = AzureDikeProvider.getAzureDikeComponent(original);
-        }
-
-        event
-            .getEntity()
-            .setData(AzureDikeData.ATTACHMENT, newDike);
     }
 }

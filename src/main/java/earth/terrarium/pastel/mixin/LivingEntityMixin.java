@@ -25,7 +25,6 @@ import earth.terrarium.pastel.registries.PastelDamageTypeTags;
 import earth.terrarium.pastel.registries.PastelDamageTypes;
 import earth.terrarium.pastel.registries.PastelDataComponentTypes;
 import earth.terrarium.pastel.registries.PastelEnchantments;
-import earth.terrarium.pastel.registries.PastelEntityAttributes;
 import earth.terrarium.pastel.registries.PastelItems;
 import earth.terrarium.pastel.registries.PastelMobEffects;
 import earth.terrarium.pastel.registries.PastelSounds;
@@ -45,7 +44,6 @@ import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.ai.attributes.Attribute;
-import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.food.FoodProperties;
@@ -118,17 +116,6 @@ public abstract class LivingEntityMixin {
     )
     private boolean trueInvis(LivingEntity instance, Holder<MobEffect> effect, Operation<Boolean> original) {
         return instance.hasEffect(PastelMobEffects.TRUE_INVISIBILITY) || original.call(instance, effect);
-    }
-
-    @Inject(
-        method = "createLivingAttributes", require = 1, allow = 1, at = @At(
-            "RETURN"
-        )
-    )
-    private static void addAttributes(final CallbackInfoReturnable<AttributeSupplier.Builder> cir) {
-        cir
-            .getReturnValue()
-            .add(PastelEntityAttributes.MENTAL_PRESENCE);
     }
 
     @ModifyArg(

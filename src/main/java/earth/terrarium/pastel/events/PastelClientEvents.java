@@ -28,6 +28,7 @@ import earth.terrarium.pastel.items.trinkets.InkDrainTrinketItem;
 import earth.terrarium.pastel.mixin.client.accessors.WorldRendererAccessor;
 import earth.terrarium.pastel.particle.render.ExtendedParticleManager;
 import earth.terrarium.pastel.registries.PastelBlocks;
+import earth.terrarium.pastel.registries.PastelEntityAttributes;
 import earth.terrarium.pastel.registries.PastelItemTags;
 import earth.terrarium.pastel.registries.PastelItems;
 import earth.terrarium.pastel.registries.PastelLevels;
@@ -84,6 +85,7 @@ import net.neoforged.neoforge.client.event.RenderTooltipEvent;
 import net.neoforged.neoforge.client.event.ViewportEvent;
 import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.event.AddPackFindersEvent;
+import net.neoforged.neoforge.event.entity.player.ItemTooltipEvent;
 import net.neoforged.neoforge.event.tick.EntityTickEvent;
 import org.jetbrains.annotations.NotNull;
 import oshi.util.tuples.Triplet;
@@ -125,6 +127,7 @@ public class PastelClientEvents {
         NeoForge.EVENT_BUS.addListener(EventPriority.LOW, PastelClientEvents::modifyFogColor);
         NeoForge.EVENT_BUS.addListener(PastelClientEvents::handlePickBlock);
         NeoForge.EVENT_BUS.addListener(PastelClientEvents::handlePickBlockAgain);
+        NeoForge.EVENT_BUS.addListener(EventPriority.LOWEST, PastelClientEvents::hideDikeAttribute);
 
         // registerCustomItemRenderer(PastelBlocks.BOTTOMLESS_BUNDLE.get().asItem(), BottomlessBundleItem
         // .Renderer::new); TODO unholy
@@ -700,4 +703,9 @@ public class PastelClientEvents {
         return false;
     }
 
+    // there has to be a better way of doing this :(
+    private static void hideDikeAttribute(ItemTooltipEvent event) {
+        var tooltips = event.getToolTip();
+        tooltips.removeIf(component -> component == PastelEntityAttributes.DISCARDED_COMPONENT);
+    }
 }
