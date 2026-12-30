@@ -70,7 +70,7 @@ public class PastelEntityAttributes {
                 "attribute.name.pastel.azure_dike_recharge",
                 DEFAULT_AZURE_DIKE_RECHARGE,
                 0,
-                1024
+                1
             ) {
                 @Override
                 public MutableComponent toComponent(AttributeModifier modif, TooltipFlag flag) {
@@ -88,7 +88,7 @@ public class PastelEntityAttributes {
                 "attribute.name.pastel.azure_dike_recovery",
                 DEFAULT_AZURE_DIKE_RECOVERY,
                 0,
-                1024
+                1
             ) {
                 @Override
                 public MutableComponent toComponent(AttributeModifier modif, TooltipFlag flag) {
